@@ -119,43 +119,24 @@ Według W3Techs (październik 2026) WordPress obsługuje **40,2% stron** i ma **
 
 ## MP2 — Własny motyw blokowy WordPress (`bikemaniac`)
 
-### Informacje ogólne
-* **Nazwa motywu:** Bike Maniac (`bikemaniac`)
-* **Wersja / Tag Git:** `v0.1.0`
-* **Środowisko uruchomieniowe:** WordPress (Docker + GitHub Codespaces)
-* **Wtyczka narzędziowa:** Create Block Theme
+* **Nazwa i wersja:** Bike Maniac (`bikemaniac`), tag `v0.1.0`
+* **Środowisko:** WordPress (Docker + GitHub Codespaces) + wtyczka **Create Block Theme**
 
 ### Struktura plików i hierarchia szablonów
-Motyw został zbudowany w architekturze Full Site Editing (FSE) w katalogu `wp-content/themes/bikemaniac/`:
-* `style.css` — nagłówek identyfikacyjny motywu blokowego oraz style pomocnicze.
-* `theme.json` — globalna konfiguracja kolorów marki (`#0b3c4d` Primary, `#1e293b` Secondary, `#f1f5f9` Accent), typografii, szerokości kontenerów (`contentSize: 840px`, `wideSize: 1200px`) oraz skali odstępów.
-* `parts/header.html` oraz `parts/footer.html` — wielokrotnego użytku części szablonów (nagłówek z tytułem witryny i nawigacją oraz stopka z danymi warsztatu).
-* `templates/` — pełna hierarchia szablonów FSE:
-  * `front-page.html` — strona główna łącząca wzorce Hero CTA, Usługi i Opinie klientów.
-  * `index.html` — domyślny szablon pętli zapytań (`wp:query`).
-  * `page.html` — szablon pojedynczej podstrony.
-  * `single.html` — szablon pojedynczego wpisu z metadanymi i treścią.
-  * `archive.html` — szablon archiwum kategorii i tagów.
-  * `404.html` — dedykowana strona błędu z wyszukiwarką i powrotem na stronę główną.
-* `patterns/` — autorskie wzorce bloków zarejestrowane w kategorii `bikemaniac`:
-  * `hero-cta.php` — sekcja powitalna z nagłówkiem H1, opisem i przyciskiem wezwania do działania.
-  * `uslugi.php` — 3-kolumnowa siatka kart usług serwisowych.
-  * `opinie.php` — 2-kolumnowa sekcja rekomendacji klientów.
-* `styles/ciemny.json` — alternatywny wariant stylu globalnego (tryb ciemny) przełączalny z poziomu Edytora witryny.
-
-### Deklaracja użycia AI
-Podczas realizacji projektu wykorzystano model językowy AI jako wsparcie w zakresie:
-* wygenerowania szkieletu struktury plików motywu blokowego (`theme.json`, szablonów HTML oraz wzorców PHP),
-* diagnostyki przekierowań w środowisku GitHub Codespaces (`wp-config.php`) oraz walidacji składni bloków Gutenberga,
-* przygotowania dokumentacji technicznej w pliku `README.md`.
-Wszystkie pliki zostały przetestowane w Edytorze witryny WordPress oraz zapisane przy użyciu wtyczki **Create Block Theme**.
+Motyw zbudowano w architekturze Full Site Editing (FSE) w katalogu `wp-content/themes/bikemaniac/`:
+* `style.css` — nagłówek motywu blokowego (licencja GPL-2.0+).
+* `theme.json` — tokeny projektowe: paleta marki (`#0b3c4d` Primary, `#1e293b` Secondary, `#f1f5f9` Accent), natywne fonty systemowe, szerokości kontenerów (`840px` / `1200px`) i odstępy.
+* `parts/header.html`, `parts/footer.html` — nagłówek z nawigacją oraz stopka z danymi warsztatu.
+* `templates/` — pełna hierarchia szablonów FSE: `front-page.html` (strona główna z wzorcami), `page.html` (podstrony), `single.html` (wpisy), `archive.html` (archiwa), `404.html` (błąd z wyszukiwarką) oraz `index.html` (szablon awaryjny).
+* `patterns/` — autorskie wzorce bloków w kategorii `bikemaniac`: `hero-cta.php`, `uslugi.php` oraz `opinie.php`.
+* `styles/ciemny.json` — wariant stylu ciemnego (`#121212` tło, `#f2f2f2` tekst, `#7cc4e0` akcent).
 
 ### Decyzje projektowe, dostępność i licencje
-* **Wybór architektury (Block Theme zamiast Child Theme):** Zdecydowano się na autorski motyw blokowy (FSE), aby zachować pełną kontrolę nad globalnymi tokenami projektowymi w `theme.json`, układem wszystkich szablonów bez konieczności pisania nadpisań PHP oraz umożliwić łatwe przełączanie wariantów kolorystycznych w Edytorze witryny.
-* **Hierarchia szablonów w praktyce:** Strona główna korzysta z najbardziej szczegółowego pliku `front-page.html` (zamiast `home.html` czy `index.html`), pojedyncze podstrony używają `page.html`, wpisy blogowe `single.html`, widoki archiwów `archive.html`, nieistniejące adresy URL `404.html`, a `index.html` pełni rolę szablonu awaryjnego.
-* **Dostępność (WCAG 2.2) i wariant ciemny:** Zarówno w palecie domyślnej (`#0b3c4d` na jasnym tle), jak i w wariancie `styles/ciemny.json` (`#f2f2f2` oraz `#7cc4e0` na tle `#121212`) zachowano wysoki kontrast tekstów oraz pełną responsywność kolumn i nawigacji.
-* **Licencje:** Kod motywu `bikemaniac` udostępniany jest na licencji **GNU General Public License v2 or later (GPL-2.0+)** zgodnie z wymogami ekosystemu WordPress. Projekt nie wykorzystuje zewnętrznych płatnych fontów ani obciążających skryptów stron trzecich (opiera się na natywnych fontach systemowych zdefiniowanych w `theme.json`).
+* **Architektura Block Theme (FSE):** Wybrano motyw blokowy zamiast potomnego, aby zarządzać tokenami wizualnymi i szablonami bezpośrednio w `theme.json` oraz Edytorze witryny bez nadpisywania plików PHP.
+* **Dostępność (WCAG 2.2):** Zachowano wysoki kontrast tekstów w obu wariantach kolorystycznych (jasnym i ciemnym) oraz responsywny układ kolumn i nawigacji mobilnej.
+* **Licencje:** Kod motywu udostępniany jest na licencji **GNU GPL v2 or later**; brak zewnętrznych płatnych fontów i skryptów stron trzecich.
 
-### Ręczna weryfikacja i poprawki po wygenerowaniu przez AI
-* Ręcznie przetestowano każdy szablon (`front-page`, `page`, `single`, `archive`, `404`) oraz wariant stylu `Ciemny` w Edytorze witryny WordPress.
-* Skorygowano strukturę HTML znaczników kolumn we wzorcu `patterns/opinie.php` (dodanie klas obramowania wymaganych przez walidator Gutenberga) oraz zweryfikowano zapis zmian z poziomu wtyczki **Create Block Theme**.
+### Użycie AI
+* **Narzędzie:** Gemini (model językowy AI).
+* **Zakres użycia:** wygenerowanie szkieletu plików motywu (`theme.json`, szablony HTML, wzorce PHP), diagnostyka przekierowań w środowisku Codespaces (`wp-config.php`) oraz redakcja dokumentacji.
+* **Ręczne poprawki i weryfikacja:** samodzielnie przetestowano wszystkie szablony oraz styl `Ciemny` w Edytorze witryny, skorygowano klasy obramowania kolumn we wzorcu `patterns/opinie.php` pod walidator Gutenberga i zapisano finalne zmiany przez **Create Block Theme**.
