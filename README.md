@@ -149,3 +149,13 @@ Podczas realizacji projektu wykorzystano model językowy AI jako wsparcie w zakr
 * diagnostyki przekierowań w środowisku GitHub Codespaces (`wp-config.php`) oraz walidacji składni bloków Gutenberga,
 * przygotowania dokumentacji technicznej w pliku `README.md`.
 Wszystkie pliki zostały przetestowane w Edytorze witryny WordPress oraz zapisane przy użyciu wtyczki **Create Block Theme**.
+
+### Decyzje projektowe, dostępność i licencje
+* **Wybór architektury (Block Theme zamiast Child Theme):** Zdecydowano się na autorski motyw blokowy (FSE), aby zachować pełną kontrolę nad globalnymi tokenami projektowymi w `theme.json`, układem wszystkich szablonów bez konieczności pisania nadpisań PHP oraz umożliwić łatwe przełączanie wariantów kolorystycznych w Edytorze witryny.
+* **Hierarchia szablonów w praktyce:** Strona główna korzysta z najbardziej szczegółowego pliku `front-page.html` (zamiast `home.html` czy `index.html`), pojedyncze podstrony używają `page.html`, wpisy blogowe `single.html`, widoki archiwów `archive.html`, nieistniejące adresy URL `404.html`, a `index.html` pełni rolę szablonu awaryjnego.
+* **Dostępność (WCAG 2.2) i wariant ciemny:** Zarówno w palecie domyślnej (`#0b3c4d` na jasnym tle), jak i w wariancie `styles/ciemny.json` (`#f2f2f2` oraz `#7cc4e0` na tle `#121212`) zachowano wysoki kontrast tekstów oraz pełną responsywność kolumn i nawigacji.
+* **Licencje:** Kod motywu `bikemaniac` udostępniany jest na licencji **GNU General Public License v2 or later (GPL-2.0+)** zgodnie z wymogami ekosystemu WordPress. Projekt nie wykorzystuje zewnętrznych płatnych fontów ani obciążających skryptów stron trzecich (opiera się na natywnych fontach systemowych zdefiniowanych w `theme.json`).
+
+### Ręczna weryfikacja i poprawki po wygenerowaniu przez AI
+* Ręcznie przetestowano każdy szablon (`front-page`, `page`, `single`, `archive`, `404`) oraz wariant stylu `Ciemny` w Edytorze witryny WordPress.
+* Skorygowano strukturę HTML znaczników kolumn we wzorcu `patterns/opinie.php` (dodanie klas obramowania wymaganych przez walidator Gutenberga) oraz zweryfikowano zapis zmian z poziomu wtyczki **Create Block Theme**.
