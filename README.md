@@ -114,3 +114,38 @@ Według W3Techs (październik 2026) WordPress obsługuje **40,2% stron** i ma **
 - **Narzędzie:** Gemini
 - **Zakres:** Szkic person, zestawienie danych rynkowych W3Techs, fragmenty CSS pod kryteria WCAG 2.2, redakcja dokumentacji `README.md`.
 - **Praca własna:** Konfiguracja WordPressa, utworzenie 8 podstron i wpisów, budowa strony głównej i własnego wzorca Hero na podstronie Oferta, lokalna instalacja fontu Inter, konfiguracja Contact Form 7, uzupełnienie polityki prywatności, wykonanie audytów WAVE przed/po.
+
+---
+
+## MP2 — Własny motyw blokowy WordPress (`bikemaniac`)
+
+### Informacje ogólne
+* **Nazwa motywu:** Bike Maniac (`bikemaniac`)
+* **Wersja / Tag Git:** `v0.1.0`
+* **Środowisko uruchomieniowe:** WordPress (Docker + GitHub Codespaces)
+* **Wtyczka narzędziowa:** Create Block Theme
+
+### Struktura plików i hierarchia szablonów
+Motyw został zbudowany w architekturze Full Site Editing (FSE) w katalogu `wp-content/themes/bikemaniac/`:
+* `style.css` — nagłówek identyfikacyjny motywu blokowego oraz style pomocnicze.
+* `theme.json` — globalna konfiguracja kolorów marki (`#0b3c4d` Primary, `#1e293b` Secondary, `#f1f5f9` Accent), typografii, szerokości kontenerów (`contentSize: 840px`, `wideSize: 1200px`) oraz skali odstępów.
+* `parts/header.html` oraz `parts/footer.html` — wielokrotnego użytku części szablonów (nagłówek z tytułem witryny i nawigacją oraz stopka z danymi warsztatu).
+* `templates/` — pełna hierarchia szablonów FSE:
+  * `front-page.html` — strona główna łącząca wzorce Hero CTA, Usługi i Opinie klientów.
+  * `index.html` — domyślny szablon pętli zapytań (`wp:query`).
+  * `page.html` — szablon pojedynczej podstrony.
+  * `single.html` — szablon pojedynczego wpisu z metadanymi i treścią.
+  * `archive.html` — szablon archiwum kategorii i tagów.
+  * `404.html` — dedykowana strona błędu z wyszukiwarką i powrotem na stronę główną.
+* `patterns/` — autorskie wzorce bloków zarejestrowane w kategorii `bikemaniac`:
+  * `hero-cta.php` — sekcja powitalna z nagłówkiem H1, opisem i przyciskiem wezwania do działania.
+  * `uslugi.php` — 3-kolumnowa siatka kart usług serwisowych.
+  * `opinie.php` — 2-kolumnowa sekcja rekomendacji klientów.
+* `styles/ciemny.json` — alternatywny wariant stylu globalnego (tryb ciemny) przełączalny z poziomu Edytora witryny.
+
+### Deklaracja użycia AI
+Podczas realizacji projektu wykorzystano model językowy AI jako wsparcie w zakresie:
+* wygenerowania szkieletu struktury plików motywu blokowego (`theme.json`, szablonów HTML oraz wzorców PHP),
+* diagnostyki przekierowań w środowisku GitHub Codespaces (`wp-config.php`) oraz walidacji składni bloków Gutenberga,
+* przygotowania dokumentacji technicznej w pliku `README.md`.
+Wszystkie pliki zostały przetestowane w Edytorze witryny WordPress oraz zapisane przy użyciu wtyczki **Create Block Theme**.
